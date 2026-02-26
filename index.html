@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>עלינו עליך</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:red;
+    font-family:Arial, sans-serif;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+.message-box{
+    background:rgba(0,0,0,0.6);
+    padding:30px 50px;
+    border-radius:20px;
+    box-shadow:0 0 25px red;
+}
+
+h1{
+    font-size:60px;
+    margin:0;
+    animation: blink 1s infinite;
+}
+
+#countdown{
+    position:absolute;
+    bottom:80px;
+    font-size:45px;
+    color:white;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.3;}
+    100%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="message-box">
+<h1>
+סרקת? עלינו עליך!<br>
+המערכת שולחת מיד הודעה לרב יקיר!
+</h1>
+</div>
+
+<div id="countdown">3</div>
+
+<script>
+let timeLeft = 3;
+
+let timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("countdown").textContent = timeLeft;
+
+    if(timeLeft <= 0){
+        clearInterval(timer);
+        document.getElementById("countdown").textContent = "ההודעה נשלחה";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
